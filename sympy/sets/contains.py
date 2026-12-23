@@ -68,4 +68,20 @@ class Contains(Boolean):
         return set().union(*[i.binary_symbols for i in bool_args])
 
     def as_set(self) -> Set:
-        return self.args[1]
+        elem, s = self.args
+        if elem.is_Symbol and elem not in s.free_symbols:
+            return s
+        free = self.free_symbols
+        if len(free) != 1:
+            raise NotImplementedError(
+                "Sorry, as_set has not yet been implemented for multivariate expressions"
+            )
+        sym = next(iter(free))
+        try:
+            rel = s.as_relational(elem)
+            if not rel.has(Contains):
+                return rel.as_set()
+        except (NotImplementedError, ValueError):
+            pass
+        from sympy.sets.conditionset import ConditionSet
+        return ConditionSet(sym, self, S.UniversalSet)

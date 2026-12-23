@@ -46,6 +46,10 @@ def test_as_set():
     assert Contains(x, FiniteSet(y)).as_set() == FiniteSet(y)
     assert Contains(x, S.Integers).as_set() == S.Integers
     assert Contains(x, S.Reals).as_set() == S.Reals
+    assert Contains(2*y, Interval(0, 1)).as_set() == Interval(0, S.Half)
+    assert Contains(2*y, FiniteSet(1, 2)).as_set() == FiniteSet(S.Half, 1)
+    assert Contains(y**2, Interval(1, 4)).as_set() == Interval(-2, -1) | Interval(1, 2)
+    raises(NotImplementedError, lambda: Contains(x + y, Interval(0, 1)).as_set())
 
 
 def test_type_error():
